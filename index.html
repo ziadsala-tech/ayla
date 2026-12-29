@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Story ❤️</title>
+<script>
+/* ============ عدّل هنا بس ============
+   غيّر الكلام اللي بين علامتين "  " ومتمسحش العلامتين ولا الفاصلة , */
+const C = {
+  // الظرف
+  openText: "Open it",
+  // الجواب
+  letterTitle: "TO MY FAV PERSON",
+  letterText: "مش عارف رد فعلك هيبقى إيه...\nبس عملتلك حاجة مخصوص عشانك\n❤️",
+  nextButton: "next",
+  // كلمة السر
+  secretLabel: "ENTER THE SECRET WORD",
+  secretHint: "اكتبي كلمة السر...",
+  secretWord: "AYLA",
+  wrongWord: "جربي تاني 🙈",
+  openButton: "open it",
+  // الأسماء
+  storyTitle: "Our Story",
+  hisName: "Ziad",
+  herName: "Habiba",
+  subtitle: "❤️ المكان الصغير اللي بيجمع حكايتنا",
+  // العداد (سنة-شهر-يومTساعة:دقيقة)
+  startTitle: "بدايتنا",
+  startDate: "2024-07-13T20:00",
+  counterNote: "كل ثانية بتعدي وانتي في قلبي ❤️",
+  // التواريخ (تقدر تزود سطور)
+  datesTitle: "اهم التواريخ بتاعتنا",
+  dates: [
+    ["2024-07-10", "اول مرا قلتلك بحبك"],
+    ["قريب 💍", "خلاص قربت خطوبتنا ي عمري"],
+  ],
+  // الرسايل: "him" يعني انت، و "her" يعني هي
+  messagesTitle: "Messages",
+  messages: [
+    ["him", "كل لحظة معاكي بتفرق معايا"],
+    ["him", "مهما عدى الوقت عمري ما هبطل احبك ❤️❤️"],
+    ["him", "حبيت اعملك المفاجأة دي عشان كل اللحظات الحلوة ما بينا تبقى هنا 🥹❤️"],
+    ["him", "بحبك جدا ❤️❤️❤️"],
+    ["her", "انا بحبك اكتر بكتير 💜💜💜"],
+  ],
+  messageHint: "اكتبوا رسالة لبعض هنا...",
+  sendButton: "إرسال ❤️",
+  // المفاجأة
+  giftTitle: "🎁 مفاجأة صغيرة",
+  giftHint: "دوسي هنا!",
+  // 🖼️ صورة المفاجأة: حط صورة اسمها gift.png جنب ملف index.html
+  giftPhoto: "Gemini_Generated_Image_efd131f0de2b14eb.jpeg",
+  giftText: "عايز اقولك ان دا احسن قرار اخدته في حياتي",
+  // الصور
+  memoriesTitle: "ذكرياتنا",
+  photos: [
+    "WhatsApp Image 2026-12-29 at 11.59.41 PM (1).jpeg", // 🖼️ الصورة الأولى: سميها 1.png وحطها جنب index.html
+    "WhatsApp Image 2026-12-30 at 12.03.48 AM.jpeg", // 🖼️ الصورة التانية: سميها 2.png
+    "WhatsApp Image 2026-12-29 at 11.59.41 PM.jpeg", // 🖼️ الصورة التالتة: سميها 3.png
+    // عايز تزود صورة؟ اكتب سطر جديد كده من غير // في الأول:  "4.png",
+  ],
+  // اغنية (اختياري)
+  music: "song.mp3",
+};
+/* ============ متعدلش تحت ============ */
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#3d0612;--red:#7a1230;--paper:#f4ead9;--card:#fdf8f0;--tan:#e9dcc8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cormorant Garamond',Cairo,serif;background:radial-gradient(circle at 50% 30%,#6b0f25,var(--wine) 60%,#24030a) fixed;color:var(--red);min-height:100vh;text-align:center}
+.screen{display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:20px}
+.screen.on{display:flex}
+.light{color:var(--paper)}
+.env{width:260px;height:170px;background:#8c1434;position:relative;cursor:pointer;border:0;border-radius:8px;box-shadow:0 20px 40px #0008}
+.env::before{content:"";position:absolute;inset:0 0 auto;height:100px;background:#a31c40;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.6s}
+.env.open::before{transform:rotateX(180deg)}
+.env span{position:absolute;top:65px;left:50%;translate:-50%;font-size:56px}
+.paper{background:var(--paper);width:min(340px,100%);min-height:65vh;border-radius:14px;padding:30px 22px;display:flex;flex-direction:column;align-items:center;gap:24px;box-shadow:0 20px 40px #0008}
+#letterText{white-space:pre-line;font:18px/2 Cairo,sans-serif;flex:1}
+button{font:700 16px Cairo,sans-serif;cursor:pointer;background:var(--red);color:#fff;border:1px solid #d9b98a;border-radius:30px;padding:8px 34px}
+input,textarea{font:16px Cairo,sans-serif;width:min(300px,100%);padding:12px;border-radius:30px;border:3px solid #d9b98a;text-align:center;background:var(--card)}
+main{max-width:420px;margin:auto;padding:30px 14px;display:none}
+section{background:var(--card);border-radius:18px;padding:20px 14px;margin-top:18px;font-family:Cairo,sans-serif}
+h1{font-size:34px}h2{font-size:18px;margin-bottom:14px}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.count div{background:var(--paper);border-radius:10px;padding:8px;font-size:12px}
+.count b{display:block;font-size:22px}
+.date{text-align:right;border-right:2px solid var(--red);padding:0 12px 12px}
+.msg{background:var(--tan);border-radius:12px;padding:10px;margin:0 30px 10px 0;text-align:right;color:#3a2025}
+.msg.her{background:#ead7da;margin:0 0 10px 30px}
+.msg small{display:block;opacity:.6}
+.who{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.who button:not(.sel){background:none;color:var(--red)}
+textarea{border-radius:12px;width:100%;margin-bottom:10px}
+.gift{font-size:110px;background:none;border:0;padding:0}
+img{width:100%;border-radius:10px;display:block;min-height:120px;background:var(--tan)}
+figure{margin-bottom:16px}
+.heart{position:fixed;bottom:-30px;font-size:22px;animation:up 3s ease-in forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh);opacity:0}}
+</style>
+</head>
+<body>
+<div class="screen on light" id="s1"><h1 id="openText"></h1><button class="env" id="env" aria-label="open"><span>💛</span></button></div>
+<div class="screen" id="s2"><div class="paper"><div style="font-size:60px">❤️</div><h2 id="letterTitle"></h2><p id="letterText"></p><button id="nextButton"></button></div></div>
+<div class="screen light" id="s3"><p id="secretLabel"></p><input id="secret"><button id="openButton"></button><p id="err"></p></div>
+<main id="main">
+  <div class="light"><h1 id="storyTitle"></h1><h2 id="names" dir="ltr"></h2><p id="subtitle"></p></div>
+  <section><h2 id="startTitle"></h2><div class="count" id="count"></div><p id="counterNote"></p></section>
+  <section><h2 id="datesTitle"></h2><div id="dates"></div></section>
+  <section><h2 id="messagesTitle"></h2><div id="msgs"></div><div class="who"><button id="her"></button><button id="him" class="sel"></button></div><textarea id="text" rows="2"></textarea><button id="sendButton"></button></section>
+  <section><h2 id="giftTitle"></h2><div id="reveal" hidden><figure><img id="giftImg" alt=""><figcaption id="giftText"></figcaption></figure></div><button class="gift" id="gift">🎁</button><p id="giftHint"></p></section>
+  <section><h2 id="memoriesTitle"></h2><div id="photos"></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text||"";if(cls)e.className=cls;return e};
+["openText","letterTitle","letterText","nextButton","secretLabel","openButton","storyTitle","subtitle","startTitle","counterNote","datesTitle","messagesTitle","sendButton","giftTitle","giftHint","giftText","memoriesTitle"].forEach(k=>$(k).textContent=C[k]);
+$("names").textContent=C.hisName+" ❤️ "+C.herName;
+$("secret").placeholder=C.secretHint; $("text").placeholder=C.messageHint;
+$("him").textContent=C.hisName; $("her").textContent=C.herName;
+const show=id=>{document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id))};
+const hearts=()=>{for(let i=0;i<25;i++){const h=el("span","❤️","heart");h.style.left=Math.random()*95+"%";h.style.animationDelay=Math.random()+"s";document.body.append(h);setTimeout(()=>h.remove(),4500)}};
+const song=new Audio(C.music); song.loop=true;
+$("env").onclick=()=>{song.play().catch(()=>{});$("env").classList.add("open");hearts();setTimeout(()=>show("s2"),900)};
+$("nextButton").onclick=()=>show("s3");
+$("openButton").onclick=()=>{
+  if($("secret").value.trim().toLowerCase()!==C.secretWord.toLowerCase()){$("err").textContent=C.wrongWord;return}
+  show("");$("main").style.display="block";scrollTo(0,0);hearts()};
+function tick(){
+  let s=Math.max(0,Math.floor((Date.now()-new Date(C.startDate))/1000));
+  $("count").replaceChildren(...[["يوم",s/86400],["ساعة",s/3600%24],["دقيقة",s/60%60],["ثانية",s%60]].map(([n,v])=>{const d=el("div",n);d.prepend(el("b",Math.floor(v)));return d}))}
+tick();setInterval(tick,1000);
+C.dates.forEach(([d,t])=>{const x=el("div","","date");x.append(el("b","❤️ "+d),el("p",t));$("dates").append(x)});
+const add=(who,t)=>{const m=el("div","","msg "+who);m.append(el("small",who==="her"?C.herName:C.hisName),el("span",t));$("msgs").append(m)};
+C.messages.forEach(m=>add(...m));
+let saved=[];try{saved=JSON.parse(localStorage.getItem("msgs"))||[]}catch(e){}
+saved.forEach(m=>add(...m));
+let who="him";
+["him","her"].forEach(w=>$(w).onclick=()=>{who=w;$("him").classList.toggle("sel",w==="him");$("her").classList.toggle("sel",w==="her")});
+$("sendButton").onclick=()=>{const t=$("text").value.trim();if(!t)return;add(who,t);saved.push([who,t]);try{localStorage.setItem("msgs",JSON.stringify(saved))}catch(e){}$("text").value=""};
+$("giftImg").src=C.giftPhoto;
+$("gift").onclick=()=>{$("reveal").hidden=false;hearts()};
+C.photos.forEach(p=>{const f=el("figure"),i=el("img");i.src=p;i.alt="";f.append(i,el("figcaption","❤️"));$("photos").append(f)});
+</script>
+</body>
+</html>
